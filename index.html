@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpendWise | Student Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon">S</span><span>SpendWise</span></div>
+      <p class="nav-label">WORKSPACE</p>
+      <a class="nav active" href="#"><span>▦</span> Dashboard</a>
+      <a class="nav" href="#transactions"><span>↗</span> Transactions</a>
+      <div class="sidebar-bottom">
+        <div class="tip"><span class="tip-icon">✦</span><strong>Small steps,<br>big savings.</strong><p>Keep track of your spending and build better habits.</p></div>
+        <div class="profile"><div class="avatar">S</div><div><strong>Student</strong><small>Personal account</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow">YOUR MONEY, MADE SIMPLE</p><h1>Dashboard</h1></div>
+        <div class="date-pill" id="today"></div>
+      </header>
+
+      <section class="welcome">
+        <div><p class="welcome-kicker">WELCOME BACK 👋</p><h2>Take control of your money.</h2><p>Here's a quick look at your spending.</p></div>
+        <div class="welcome-art">₹</div>
+      </section>
+
+      <section class="stats">
+        <article class="stat-card balance-card"><div class="stat-top"><span>Total expenses</span><span class="stat-icon">↘</span></div><h2 id="total">₹0</h2><p class="muted">All recorded expenses</p></article>
+        <article class="stat-card"><div class="stat-top"><span>This month</span><span class="stat-icon purple">◷</span></div><h2 id="monthTotal">₹0</h2><p class="muted">Spent this month</p></article>
+        <article class="stat-card"><div class="stat-top"><span>Transactions</span><span class="stat-icon orange">▤</span></div><h2 id="count">0</h2><p class="muted">Entries recorded</p></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel add-panel">
+          <div class="panel-heading"><div><p class="eyebrow">QUICK ENTRY</p><h3>Add an expense</h3></div><span class="plus">+</span></div>
+          <form id="expenseForm">
+            <label for="title">Expense name</label><input id="title" placeholder="e.g. Lunch, Bus fare" required maxlength="45">
+            <div class="form-row"><div><label for="amount">Amount (₹)</label><input id="amount" type="number" min="1" step="0.01" placeholder="0.00" required></div><div><label for="category">Category</label><select id="category"><option>Food</option><option>Transport</option><option>Shopping</option><option>Education</option><option>Bills</option><option>Other</option></select></div></div>
+            <label for="date">Date</label><input id="date" type="date" required>
+            <button class="primary-btn" type="submit">+ Add expense</button>
+          </form>
+        </article>
+
+        <article class="panel overview-panel">
+          <div class="panel-heading"><div><p class="eyebrow">SPENDING BREAKDOWN</p><h3>By category</h3></div><span class="small-badge">Overview</span></div>
+          <div id="categoryChart" class="category-chart"></div>
+          <div id="categoryLegend" class="legend"></div>
+        </article>
+      </section>
+
+      <section class="panel transactions-panel" id="transactions">
+        <div class="panel-heading transaction-heading"><div><p class="eyebrow">ACTIVITY</p><h3>Recent transactions</h3></div><div class="filters"><input id="search" placeholder="Search expenses..." aria-label="Search expenses"><select id="filter"><option value="All">All categories</option><option>Food</option><option>Transport</option><option>Shopping</option><option>Education</option><option>Bills</option><option>Other</option></select></div></div>
+        <div class="table-wrap"><table><thead><tr><th>NAME</th><th>CATEGORY</th><th>DATE</th><th>AMOUNT</th><th></th></tr></thead><tbody id="expenseList"></tbody></table></div>
+        <p id="emptyState" class="empty">No expenses yet. Add your first expense above!</p>
+      </section>
+      <footer>SpendWise · Student Expense Tracker <span>Built with HTML, CSS & JavaScript</span></footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
